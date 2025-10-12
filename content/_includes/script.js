@@ -2,10 +2,17 @@ function setPx(key, value) {
   document.documentElement.style.setProperty(key, `${value}px`);
 }
 
+function lerpIt(a, b, ratio) {
+  return a + ratio * (b - a);
+}
+
 window.Camera = class {
   init(event, el) {
-    const splitWidth = Math.round(event.target.dataset.width / 2);
-    const splitHeight = Math.round(event.target.dataset.height / 2);
+    const t = event.target;
+    setPx(`--frame-width`, t.dataset.width);
+    setPx(`--frame-height`, t.dataset.height);
+    const splitWidth = Math.round(t.dataset.width / 2);
+    const splitHeight = Math.round(t.dataset.height / 2);
     document.addEventListener("mousemove", (event) => {
       const zoomX = Math.max(
         splitWidth,
@@ -24,10 +31,27 @@ window.Camera = class {
       ) - splitHeight;
       setPx(`--frame-top`, zoomY);
     });
-  }
 
-  //const bgX = lerpIt(0, el.naturalWidth, zoomX / this.api.clientWidth) * -1;
-  //const bgY = lerpIt(0, el.naturalHeight, zoomY / this.api.clientHeight) * -1;
-  //setPx(`--zoomed-bg-x`, bgX);
-  //setPx(`--zoomed-bg-y`, bgY);
+    document.addEventListener("click", (event) => {
+      const zoomX = Math.max(
+        splitWidth,
+        Math.min(
+          event.pageX - this.api.offsetLeft,
+          el.getBoundingClientRect().width - splitWidth,
+        ),
+      ) - splitWidth;
+      const zoomY = Math.max(
+        splitHeight,
+        Math.min(
+          event.pageY - this.api.offsetTop,
+          el.getBoundingClientRect().height - splitHeight,
+        ),
+      ) - splitHeight;
+      const bgX = lerpIt(0, el.naturalWidth, zoomX / el.clientWidth) * -1;
+      const bgY = lerpIt(0, el.naturalHeight, zoomY / el.clientHeight) *
+        -1;
+      setPx(`--picture-x`, bgX);
+      setPx(`--picture-y`, bgY);
+    });
+  }
 };

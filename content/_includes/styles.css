@@ -1,6 +1,10 @@
 :root {
   --frame-top: 0px;
   --frame-left: 0px;
+  --frame-width: 0px;
+  --frame-height: 0px;
+  --picture-x: 0px;
+  --picture-y: 0px;
 }
 
 [data-connect=Camera] {
@@ -19,13 +23,16 @@
   width: 450px;
   height: 300px;
   margin-inline: auto;
+  background-image: url('/images/bridge.jpg');
+  background-position: var(--picture-x) var(--picture-y);
 }
 
 [data-receive=frame] {
   top: var(--frame-top);
   left: var(--frame-left);
   position: absolute;
-  width: 80px;
-  height: 60px;
+  width: var(--frame-width);
+  height: var(--frame-height);
   border: 2px solid black;
 }
+
