@@ -5,6 +5,7 @@
   --frame-height: 0px;
   --picture-x: 0px;
   --picture-y: 0px;
+  --picture-visibility: hidden;
 }
 
 [data-connect=Camera] {
@@ -25,6 +26,8 @@
   margin-inline: auto;
   background-image: url('/images/bridge.jpg');
   background-position: var(--picture-x) var(--picture-y);
+  border: 20px solid white;
+  visibility: var(--picture-visibility);
 }
 
 [data-receive=frame] {

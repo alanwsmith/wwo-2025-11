@@ -1,3 +1,7 @@
+function setProp(key, value) {
+  document.documentElement.style.setProperty(key, value);
+}
+
 function setPx(key, value) {
   document.documentElement.style.setProperty(key, `${value}px`);
 }
@@ -7,6 +11,10 @@ function lerpIt(a, b, ratio) {
 }
 
 window.Camera = class {
+  bittyInit() {
+    this.firstShotTaken = false;
+  }
+
   init(event, el) {
     const t = event.target;
     setPx(`--frame-width`, t.dataset.width);
@@ -33,6 +41,7 @@ window.Camera = class {
     });
 
     document.addEventListener("click", (event) => {
+      setProp(`--picture-visibility`, `visible`);
       const zoomX = Math.max(
         splitWidth,
         Math.min(
